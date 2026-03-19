@@ -18,16 +18,19 @@ Grijs #7A7A7A (voor de service-tegel tekst);*/
 
 body {
     font-family: 'Roboto', serif;
+
 }
 
 :root {
-    --header-background-color-1: #5722CD;
-    --header-background-color-2: #4845E4;
+    --header-background-color-1: #4845E4;
+    --header-background-color-2: #5722CD;
+    --introduction-text-color: #5722CD;
     --button-color:#ED4385;
     --standard-text-color: #0C0C0C;
     --big-floating-background-words: #F2F0FF;
-    --works-background-color: #F3F6F9;
+    --work-background-color: #F3F6F9;
     --service-tile-text-color: #7A7A7A;
+    --service-background-color: #FFF;
 }
 
 /*-------------------------------2. Typography-------------------------------*/
@@ -35,20 +38,414 @@ h1, h2, h3, h4, h5, h6 {
     font-family: Merriweather, 'Times New Roman', serif;
 }
 
-/*-------------------------------2. reusables-------------------------------*/
-.outer-content-container {
+h2 {
+    margin: 10px 0;
+}
 
+/*-------------------------------2. reusables-------------------------------*/
+/* De buitenste container is altijd de volledige schermbreedte. Het is een flexbox container die zijn inhoud altijd netjes horizontaal centreert */
+.outer-content-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
 }
 
 .inner-content-container {
+    /*border: 2px solid green;*/
+    flex-basis: 1400px;
+    flex-shrink: 1;
+    flex-grow: 0;
+    margin: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+}
 
+.default-text-restrictor {
+    max-width:850px;
+    text-align: center;
+}
+
+.default-area-padding {
+    padding: 100px 0;
+}
+
+/*-------------------------------2. Other-------------------------------*/
+a,
+a:visited,
+a:link {
+    text-decoration: none;
+    color: #5722CD;
+}
+button {
+    font-size:14px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+    background-color: #ED4385;
+    border:none;
+    border-radius: 50px;
+    padding: 25px 40px;
+    box-shadow: 0 5px 8px 4px rgba(0, 0, 0, .2);
+    margin: 28px 0; /*Waarom kan je niet gewoon in de inner-content-container flexbox en dan gap toepassen?*/
+}
+
+button:hover {
+    cursor:pointer;
 }
 /*-------------------------------2. header-------------------------------*/
+#header {
+    background: var(--header-background-color-1); /*Fallback voor verouderde browsers die linear gradients nit ondersteunen. VRAAG: schrijft in dit geval de 2de background alles over van de eerste background? Werkt het dan nog wel als een fallback of kan je beter background-color gebruiken als eerste fallback?*/
+    background:
+            url('../assets/noise-texture.png'),
+            linear-gradient(to right, var(--header-background-color-1), var(--header-background-color-2));
+    color: #FFF;
+    position: relative;
+}
 .header-content-navigation {
+/*border: 2px solid orange;*/
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;  /*De <nav> moet de beschikbare breedte van de pagina aannemen, anders valt er niks uit te lijnen aan de rechterkant. VRAAG: ik heb uitleg nodig*/
+}
 
+.header-content-navigation ul {
+    /*border: 2px solid yellow;*/
+    flex-basis:400px;
+    flex-grow:0;
+    flex-shrink:1;
+    font-weight:300;
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.header-content-navigation a {
+    color: #FFFFFF;
 }
 
 .header-squiggle {
     display: block;
-    background-image:url("./assets/squiggle_line_stripe.svg");
+    width: 80px;
+    height: 100px;
+    background-image: url("../assets/squiggle_line_stripe.svg");
+    position: absolute;
+    bottom: 0;
+    margin: 60px 0 0 0; /*VRAAG: waarom is dit nodig?*/
+    /*border: 2px solid red;*/
+    left: calc(50% - 39px); /*VRAAG: Ik heb uitleg nodig*/  /*Hiermee zeggen we: plaats 'm horizontaal gezien op 50% van de breedte,
+    MAAR wel min de helft van de breedte van de afbeelding zelf (width: 78px) */
+}
+
+.header-content-hero {
+    padding: 80px 0;
+    font-size:28px;
+    margin-bottom: 100px;
+}
+
+.header-content-hero p {
+    font-weight:300;
+    color: #FFF;
+}
+
+/*-------------------------------2. Introduction-------------------------------*/
+#introduction {
+    background-color: #FFFFFF;
+    color: var(--introduction-text-color);
+    position: relative;
+}
+
+#introduction p {
+    color: var(--standard-text-color);
+}
+
+
+.intro__link {
+    color: #0c0c0c;
+    font-weight: 500;
+    margin-top: 100px;
+}
+
+#introduction .inner-content-container {
+    padding: 150px 0;
+}
+/*Dit zijn de zwevende letters achter de content*/
+#introduction::before { /*VRAAG: wat betekent before?*/
+    display: block;
+    content: 'hello';
+    color: var(--big-floating-background-words);
+    font-size: 550px;
+    opacity: 0.6;
+    font-weight: 600;
+    left: 0;
+    top: 0;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    letter-spacing: -18px;
+
+}
+
+/*-------------------------------2. Work-------------------------------*/
+#work {
+    position: relative;
+    background-color: var(--work-background-color);
+}
+
+.work-article {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 100px 0;
+}
+
+.work-article:nth-of-type(odd) {
+    flex-direction: row-reverse;
+}
+
+.work-article-image-wrapper {
+    flex-basis:800px;
+    flex-grow:0;
+    flex-shrink:1;
+}
+
+.work-article-image-wrapper img {
+    width:100%;
+    box-shadow: 0 32px 28px -10px rgba(0, 0, 0, 0.22);
+}
+
+.work-article-info-container {
+    /*border: 2px solid red;*/
+    flex-basis:480px;
+    flex-grow:0; /*Als er meer ruimte is, mag hij NIET groter worden*/
+    flex-shrink:0; /*Als er minder ruimte is, mag hij NIET kleiner worden*/
+    padding: 0 50px 50px 50px;
+}
+
+.work-article-info-container p {
+    font-weight: 400;
+    margin: 50px 0;
+}
+
+.work-article-project-link {
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+.work-article-title-squiggle {
+    background-image: url("../assets/squiggle_line.svg");
+    height:6px;
+    width:57px;
+    margin-top:24px;
+}
+
+/*Dit zijn de zwevende letters achter de content*/
+#work::before {
+    display: block;
+    content: 'work';
+    color: white;
+    font-size: 550px;
+    font-weight: 600;
+    left: 0;
+    top: 0;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    letter-spacing: -18px;
+}
+/*-------------------------------2. Services-------------------------------*/
+#services {
+    background-color: var(--service-background-color);
+    position: relative;
+    padding: 180px 0 0;
+}
+
+.service-tile {
+    flex-basis:384px;
+    flex-grow:0; /*Als er meer ruimte is, mag hij NIET groter worden*/
+    flex-shrink: 1;  /*Als er minder ruimte is, krimpt hij 1 fractie (dus alle tegels evenveel) van de ingeleverde ruimte*/
+    /*Deze tegel is op haar beurt weer een flexbox-container */
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #5722CD;
+    box-shadow: 0 11px 16px 0 rgba(0, 0, 0, 0.1);
+    color: #7A7A7A;
+    font-size: 16px;
+}
+
+.service-tile-title {
+    color: #5722CD;
+    font-size: 24px;
+}
+
+.service-tile-icon {
+    width: 80px;
+}
+
+#services > div { /*VRAAG: wordt inner-container overschreven door deze selector?*/
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+
+/*Dit zijn de zwevende letters achter de content*/
+#services::before {
+    display: block;
+    content: 'services';
+    color: var(--big-floating-background-words);
+    font-size: 300px;
+    opacity: 0.6;
+    font-weight: 600;
+    left: 0;
+    top: 50px;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    letter-spacing: -5px;
+    z-index:0;
+}
+/*-------------------------------2. Contact-------------------------------*/
+#contact {
+    background: var(--header-background-color-1); /*Fallback voor verouderde browsers die linear gradients nit ondersteunen. VRAAG: schrijft in dit geval de 2de background alles over van de eerste background? Werkt het dan nog wel als een fallback of kan je beter background-color gebruiken als eerste fallback?*/
+    background:
+            url('../assets/noise-texture.png'),
+            linear-gradient(to right, var(--header-background-color-1), var(--header-background-color-2));
+    color: #FFFFFF;
+    position: relative;
+}
+
+
+.contact-content-form {
+    display: flex;
+    flex-direction:column;
+    text-align: left;
+    width: 100%;
+}
+.contact-content-form input,
+.contact-content-form textarea {
+    background-color: #FFFFFF;
+    border: 1px solid #7A7A7A;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+    display: block;
+    font-size: 16px;
+    color: #7A7A7A;
+    width: 100%;
+}
+
+.contact-content-form input::placeholder,
+.contact-content-form textarea::placeholder {
+    color: #7A7A7A;
+}
+
+
+.contact-content-form label {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 20px 0;
+}
+
+.contact-content-form button {
+    width: 200px;
+    align-self: center;
+}
+
+/* --------------- 4.6 Footer ------------------------- */
+
+#footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+/* ------------------------------- 5. Media Queries -------------------------------- */
+
+
+/*Omdat hier maar zo weinig media-queries nodig zijn is er gebruik gemaakt van een max-width query.*/
+/*Normaliter maak je altijd gebruik van min-width queries, waarbij de versie voor mobiel buiten de query staat, */
+/*en de versie voor desktop juist BUITEN de query*/
+@media screen and (max-width: 576px) {
+    h1, h2 {
+        font-size: 36px;
+        padding: 16px 0;
+    }
+
+    h3 {
+        font-size: 26px;
+    }
+
+
+    h6 {
+        font-size: 22px;
+        line-height: 1.5;
+        padding: 12px 0;
+    }
+
+    .header-content-navigation {
+        justify-content: center;
+    }
+
+    .header-content-navigation a {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .intro-link {
+        margin: 50px 0 0 0;
+    }
+
+    .work-article:nth-of-type(odd),
+    .work-article {
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .work-article-image-wrapper {
+        /*om de breedte, die nu geldt als lengte, te overschrijven*/
+        flex-basis: auto;
+    }
+
+    .work-article-info-container {
+        padding: 0 0 50px 0;
+        /*om de breedte, die nu geldt als lengte, te overschrijven*/
+        flex-basis: auto;
+    }
+
+    #services > div {
+        padding: 100px 0 50px 0;
+    }
+}
+
+/*Skewer*/
+.skewer-bottom {
+    border-bottom: 50px solid white;
+    border-right: 100vw solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+
+}
+
+.skewer-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-top: 50px solid white;
+    border-left: 100vw solid transparent;
+    z-index: 1;
 }
